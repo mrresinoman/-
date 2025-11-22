@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حاسبة الريزن الفاخرة</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#c9a14a">
+<style>
+ body {margin:0;font-family:Arial;background:#f5f4f2;padding:20px;}
+ .container {max-width:480px;margin:auto;background:white;padding:20px;border-radius:15px;
+ box-shadow:0 0 10px rgba(0,0,0,0.15);border-top:6px solid #c9a14a;}
+ .logo {width:150px;display:block;margin:auto;}
+ h1{text-align:center;color:#1e4f91;margin:5px 0;}
+ h2{text-align:center;color:#c9a14a;margin-top:0;}
+ label{font-weight:bold;}
+ input{width:100%;padding:10px;font-size:18px;margin-top:5px;margin-bottom:15px;border-radius:8px;
+ border:1px solid #aaa;}
+ .btn {display:block;text-align:center;background:#1e4f91;color:white;padding:12px;border-radius:10px;
+ text-decoration:none;margin-top:15px;font-size:16px;}
+</style>
+</head>
+<body>
+<div class="container">
+<img class="logo" src="icon-192.png">
+<h1>حاسبة الريزن والمصلب</h1>
+<h2>Resin & Hardener Calculator</h2>
+<label>الكمية بالمللي (ml):</label>
+<input type="number" id="ml" oninput="calc()">
+<label>كمية الريزن (g):</label>
+<input id="resin" readonly>
+<label>كمية المصلب (g):</label>
+<input id="hardener" readonly>
+
+<a class="btn" href="videos.html">📹 فيديوهات الشرح</a>
+</div>
+<script>
+function calc(){
+ let ml=parseFloat(document.getElementById('ml').value)||0;
+ document.getElementById('resin').value=(ml*0.577).toFixed(1);
+ document.getElementById('hardener').value=(ml*0.49).toFixed(1);
+}
+</script>
+</body>
+</html>
